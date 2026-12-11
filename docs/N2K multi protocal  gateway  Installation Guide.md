@@ -19,12 +19,13 @@ configuration, so save your settings before proceeding.
 
 1. Open the [NMEA 2000 Gateway browser installer](https://jacharer.github.io/ESP32_NMEA2000_Multiprotocol_Gateway/flash.html).
 2. Connect the board to your computer using a USB data cable.
-3. Find your exact board profile; select **More boards** for additional profiles.
+3. Select a firmware version (the latest is selected by default), then find your exact board profile; select **More boards** for additional profiles.
 4. Click **Connect** for that profile, select the USB serial port, and follow the installation prompts.
 5. Wait for installation to finish without disconnecting the cable.
 
-The installer selects the firmware automatically. If your profile is not
-available, use the manual method below instead.
+The installer selects the matching firmware automatically. If your profile is
+not available in the chosen version, select another version or use the manual
+method below. Downgrading may erase or change your device configuration.
 
 ### **Option B: Espressif Web Flasher (manual)**
 

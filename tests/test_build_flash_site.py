@@ -17,11 +17,7 @@ class BuildFlashSiteTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         (self.root / "release").mkdir()
-        (self.root / "flash.html").write_text(
-            "<p><!-- VERSION --></p><!-- INSTALL_OPTIONS -->"
-            "<details <!-- MORE_BOARDS_VISIBILITY -->><summary>More boards</summary>"
-            "<!-- MORE_BOARD_OPTIONS --></details>", encoding="utf-8"
-        )
+        (self.root / "flash.html").write_text((ROOT / "flash.html").read_text(), encoding="utf-8")
         self.output = self.root / "site"
 
     def add_release(self, version, profiles):
@@ -38,25 +34,43 @@ class BuildFlashSiteTests(unittest.TestCase):
         builder.build_site(self.root, self.output)
 
         page = (self.output / "flash.html").read_text()
-        self.assertIn("v2.10.0", page)
-        for profile, family in (("esp32-s3-generic", "ESP32-S3"), ("esp32dev-generic", "ESP32")):
-            manifest = json.loads((self.output / "manifests" / f"{profile}.json").read_text())
-            self.assertEqual(manifest["version"], "2.10.0")
+        self.assertLess(page.index('value="2.10.0"'), page.index('value="2.9.0"'))
+        self.assertIn('data-firmware-version="2.10.0">', page)
+        self.assertIn('data-firmware-version="2.9.0" hidden>', page)
+        for version, profile, family in (
+            ("2.10.0", "esp32-s3-generic", "ESP32-S3"),
+            ("2.10.0", "esp32dev-generic", "ESP32"),
+            ("2.9.0", "esp32dev-generic", "ESP32"),
+        ):
+            manifest_dir = self.output / "manifests" / version
+            manifest = json.loads((manifest_dir / f"{profile}.json").read_text())
+            self.assertEqual(manifest["version"], version)
             self.assertEqual(manifest["builds"][0]["chipFamily"], family)
             part = manifest["builds"][0]["parts"][0]
             self.assertEqual(part["offset"], 0)
             self.assertEqual(
-                (self.output / "manifests" / part["path"]).read_bytes(),
-                f"{profile}-2.10.0".encode(),
+                (manifest_dir / part["path"]).read_bytes(),
+                f"{profile}-{version}".encode(),
             )
-            self.assertIn(f'manifest="manifests/{profile}.json"', page)
+            self.assertIn(f'manifest="manifests/{version}/{profile}.json"', page)
+        latest = json.loads((self.output / "manifests/esp32dev-generic.json").read_text())
+        self.assertEqual(latest["version"], "2.10.0")
+        self.assertEqual(
+            (self.output / "manifests" / latest["builds"][0]["parts"][0]["path"]).read_bytes(),
+            b"esp32dev-generic-2.10.0",
+        )
 
     def test_missing_profile_does_not_use_older_firmware(self):
         self.add_release("2.5.2", ["esp32dev-generic"])
         self.add_release("2.5.3", ["esp32-s3-generic"])
         builder.build_site(self.root, self.output)
         self.assertFalse((self.output / "manifests/esp32dev-generic.json").exists())
-        self.assertNotIn("esp32dev-generic", (self.output / "flash.html").read_text())
+        self.assertFalse((self.output / "manifests/2.5.3/esp32dev-generic.json").exists())
+        self.assertTrue((self.output / "manifests/2.5.2/esp32dev-generic.json").exists())
+        page = (self.output / "flash.html").read_text()
+        newest = page.split('data-firmware-version="2.5.3">', 1)[1]
+        newest = newest.split('data-firmware-version="2.5.2" hidden>', 1)[0]
+        self.assertNotIn("esp32dev-generic", newest)
 
     def test_latest_release_without_supported_firmware_fails(self):
         self.add_release("2.5.2", ["esp32dev-generic"])
@@ -77,24 +91,36 @@ class BuildFlashSiteTests(unittest.TestCase):
         self.add_release("2.5.3", profiles)
         builder.build_site(self.root, self.output)
         page = (self.output / "flash.html").read_text()
-        primary, more = page.split("<details >", 1)
+        primary, more = page.split("<details>", 1)
         self.assertIn("<summary>More boards</summary>", more)
         for profile, family in profiles.items():
-            manifest = json.loads((self.output / "manifests" / f"{profile}.json").read_text())
+            manifest_dir = self.output / "manifests/2.5.3"
+            manifest = json.loads((manifest_dir / f"{profile}.json").read_text())
             self.assertEqual(manifest["builds"][0]["chipFamily"], family)
             part = manifest["builds"][0]["parts"][0]
             self.assertEqual(part["offset"], 0)
             self.assertEqual(
-                (self.output / "manifests" / part["path"]).read_bytes(),
+                (manifest_dir / part["path"]).read_bytes(),
                 f"{profile}-2.5.3".encode(),
             )
             group = primary if profile in ("esp32-s3-generic", "esp32dev-generic") else more
-            self.assertIn(f'manifest="manifests/{profile}.json"', group)
+            self.assertIn(f'manifest="manifests/2.5.3/{profile}.json"', group)
 
     def test_more_boards_hidden_without_additional_profiles(self):
         self.add_release("2.5.3", ["esp32-s3-generic"])
         builder.build_site(self.root, self.output)
-        self.assertIn("<details hidden>", (self.output / "flash.html").read_text())
+        self.assertNotIn("<summary>More boards</summary>", (self.output / "flash.html").read_text())
+
+    def test_only_additional_profiles_are_visible(self):
+        self.add_release("2.5.3", ["esp32dev-ttgo"])
+        builder.build_site(self.root, self.output)
+        self.assertIn("<details open>", (self.output / "flash.html").read_text())
+
+    def test_older_release_without_supported_firmware_is_skipped(self):
+        self.add_release("2.5.2", ["unsupported-board"])
+        self.add_release("2.5.3", ["esp32-s3-generic"])
+        builder.build_site(self.root, self.output)
+        self.assertNotIn('value="2.5.2"', (self.output / "flash.html").read_text())
 
     def test_empty_firmware_fails(self):
         self.add_release("2.5.3", ["esp32dev-generic"])

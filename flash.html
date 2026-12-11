@@ -17,7 +17,16 @@
 </head>
 <body>
   <h1>NMEA 2000 Gateway</h1>
-  <p>Install firmware <!-- VERSION --> directly from your browser.</p>
+  <p>Install firmware
+    <select id="firmware-version" aria-label="Firmware version" disabled>
+      <!-- VERSION_OPTIONS -->
+    </select>
+    directly from your browser.
+  </p>
+  <p id="older-version-warning" class="card warning" hidden>
+    You selected an older firmware version. Downgrading may erase or change
+    your device configuration. Save your settings before proceeding.
+  </p>
 
   <div class="card warning">
     <strong>Before you start:</strong> use Chrome or Edge on a computer and a USB
@@ -34,10 +43,6 @@
 
   <h2>Choose your board</h2>
   <!-- INSTALL_OPTIONS -->
-  <details <!-- MORE_BOARDS_VISIBILITY -->>
-    <summary>More boards</summary>
-    <!-- MORE_BOARD_OPTIONS -->
-  </details>
 
   <p id="installer-error" class="error" hidden>Could not load the installer.
     Check your internet connection and reload this page, or use the
@@ -59,6 +64,18 @@
     This is not a certified marine safety device and
     must not be used as the primary means of navigation.
   </p>
+  <script>
+    const versionSelect = document.getElementById("firmware-version");
+    const versionGroups = document.querySelectorAll("[data-firmware-version]");
+    const olderWarning = document.getElementById("older-version-warning");
+    versionSelect.addEventListener("change", () => {
+      versionGroups.forEach(group => {
+        group.hidden = group.dataset.firmwareVersion !== versionSelect.value;
+      });
+      olderWarning.hidden = versionSelect.selectedIndex === 0;
+    });
+    versionSelect.disabled = false;
+  </script>
   <script type="module"
     src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"
     onerror="document.getElementById('installer-error').hidden = false"></script>

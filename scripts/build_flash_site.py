@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the static browser installer from the latest release directory."""
+"""Build the static browser installer from the available release directories."""
 
 import html
 import json
@@ -32,62 +32,86 @@ def build_site(root: Path, output: Path) -> None:
     if not releases:
         raise ValueError("No versioned release directories found")
 
-    version_parts, release = max(releases, key=lambda item: item[0])
-    version = ".".join(map(str, version_parts))
-    available = []
-    for profile, (label, chip_family) in PROFILES.items():
-        binary = release / f"factory_{profile}_v{version}.bin"
-        if not binary.is_file():
-            print(f"Not available in v{version}: {profile}")
-            continue
-        if binary.stat().st_size == 0:
-            raise ValueError(f"Empty firmware file: {binary}")
-        available.append((profile, label, chip_family, binary))
-
-    if not available:
-        raise ValueError(f"No supported factory firmware found in {release}")
-
     template = (root / "flash.html").read_text(encoding="utf-8")
-    placeholders = ("<!-- VERSION -->", "<!-- INSTALL_OPTIONS -->",
-                    "<!-- MORE_BOARDS_VISIBILITY -->", "<!-- MORE_BOARD_OPTIONS -->")
+    placeholders = ("<!-- VERSION_OPTIONS -->", "<!-- INSTALL_OPTIONS -->")
     if any(template.count(placeholder) != 1 for placeholder in placeholders):
         raise ValueError("Installer template must contain each placeholder exactly once")
 
+    releases.sort(key=lambda item: item[0], reverse=True)
     (output / "manifests").mkdir(parents=True, exist_ok=True)
     (output / "firmware").mkdir(parents=True, exist_ok=True)
-    cards = []
-    more_cards = []
-    for profile, label, chip_family, binary in available:
-        shutil.copy2(binary, output / "firmware" / binary.name)
-        manifest = {
-            "name": f"NMEA 2000 Gateway - {label}",
-            "version": version,
-            "new_install_prompt_erase": True,
-            "builds": [{
-                "chipFamily": chip_family,
-                "parts": [{"path": f"../firmware/{binary.name}", "offset": 0}],
-            }],
-        }
-        (output / "manifests" / f"{profile}.json").write_text(
-            json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
-        )
-        card = (
-            f'<div class="card"><h3>{html.escape(label)}</h3>'
-            f'<p>Profile: <code>{html.escape(profile)}</code></p>'
-            f'<esp-web-install-button manifest="manifests/{profile}.json">'
-            '<span slot="unsupported">This browser does not support Web Serial. '
-            'Use Chrome or Edge on a computer.</span>'
-            '<span slot="not-allowed">Open this page over HTTPS to install.</span>'
-            '</esp-web-install-button></div>'
-        )
-        (cards if profile in MAIN_PROFILES else more_cards).append(card)
+    options = []
+    groups = []
+    for index, (version_parts, release) in enumerate(releases):
+        version = ".".join(map(str, version_parts))
+        available = []
+        for profile, (label, chip_family) in PROFILES.items():
+            binary = release / f"factory_{profile}_v{version}.bin"
+            if not binary.is_file():
+                print(f"Not available in v{version}: {profile}")
+                continue
+            if binary.stat().st_size == 0:
+                raise ValueError(f"Empty firmware file: {binary}")
+            available.append((profile, label, chip_family, binary))
 
-    page = template.replace("<!-- VERSION -->", f"v{html.escape(version)}")
-    page = page.replace("<!-- INSTALL_OPTIONS -->", "\n  ".join(cards))
-    page = page.replace("<!-- MORE_BOARDS_VISIBILITY -->", "" if more_cards else "hidden")
-    page = page.replace("<!-- MORE_BOARD_OPTIONS -->", "\n    ".join(more_cards))
+        if not available:
+            if index == 0:
+                raise ValueError(f"No supported factory firmware found in {release}")
+            print(f"Skipping v{version}: no supported factory firmware")
+            continue
+
+        manifest_dir = output / "manifests" / version
+        manifest_dir.mkdir(parents=True, exist_ok=True)
+        cards = []
+        more_cards = []
+        for profile, label, chip_family, binary in available:
+            shutil.copy2(binary, output / "firmware" / binary.name)
+            manifest = {
+                "name": f"NMEA 2000 Gateway - {label}",
+                "version": version,
+                "new_install_prompt_erase": True,
+                "builds": [{
+                    "chipFamily": chip_family,
+                    "parts": [{"path": f"../../firmware/{binary.name}", "offset": 0}],
+                }],
+            }
+            (manifest_dir / f"{profile}.json").write_text(
+                json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
+            )
+            if index == 0:
+                manifest["builds"][0]["parts"][0]["path"] = f"../firmware/{binary.name}"
+                (output / "manifests" / f"{profile}.json").write_text(
+                    json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
+                )
+            card = (
+                f'<div class="card"><h3>{html.escape(label)}</h3>'
+                f'<p>Profile: <code>{html.escape(profile)}</code></p>'
+                f'<esp-web-install-button manifest="manifests/{version}/{profile}.json">'
+                '<span slot="unsupported">This browser does not support Web Serial. '
+                'Use Chrome or Edge on a computer.</span>'
+                '<span slot="not-allowed">Open this page over HTTPS to install.</span>'
+                '</esp-web-install-button></div>'
+            )
+            (cards if profile in MAIN_PROFILES else more_cards).append(card)
+
+        options.append(f'<option value="{version}">v{version}</option>')
+        more_boards = ""
+        if more_cards:
+            open_attribute = " open" if not cards else ""
+            more_boards = (
+                f'<details{open_attribute}><summary>More boards</summary>\n'
+                + "\n".join(more_cards) + "\n</details>"
+            )
+        hidden_attribute = "" if index == 0 else " hidden"
+        groups.append(
+            f'<div data-firmware-version="{version}"{hidden_attribute}>\n'
+            + "\n".join(cards) + "\n" + more_boards + "\n</div>"
+        )
+        print(f"Added v{version} with {len(available)} profile(s)")
+
+    page = template.replace("<!-- VERSION_OPTIONS -->", "\n      ".join(options))
+    page = page.replace("<!-- INSTALL_OPTIONS -->", "\n  ".join(groups))
     (output / "flash.html").write_text(page, encoding="utf-8")
-    print(f"Built installer for v{version} with {len(available)} profile(s)")
 
 
 if __name__ == "__main__":
