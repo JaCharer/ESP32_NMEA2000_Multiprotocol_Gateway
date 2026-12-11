@@ -12,6 +12,7 @@
     .error { color: #c33; font-weight: bold; }
     code { background: #8882; padding: 1px 5px; border-radius: 4px; }
     esp-web-install-button { display: block; margin-top: 12px; }
+    summary { cursor: pointer; font-weight: bold; }
   </style>
 </head>
 <body>
@@ -33,6 +34,10 @@
 
   <h2>Choose your board</h2>
   <!-- INSTALL_OPTIONS -->
+  <details <!-- MORE_BOARDS_VISIBILITY -->>
+    <summary>More boards</summary>
+    <!-- MORE_BOARD_OPTIONS -->
+  </details>
 
   <p id="installer-error" class="error" hidden>Could not load the installer.
     Check your internet connection and reload this page, or use the
@@ -49,9 +54,9 @@
     fails, hold BOOT while connecting, then release it. For first-time setup and
     wiring, see the <a href="https://github.com/JaCharer/ESP32_NMEA2000_Multiprotocol_Gateway/blob/main/docs/N2K%20multi%20protocal%20%20gateway%20%20Installation%20Guide.md">installation guide</a>.
   </p>
-  <p>Other hardware profiles are available from the
-    <a href="https://github.com/JaCharer/ESP32_NMEA2000_Multiprotocol_Gateway/tree/main/release">release directory</a>
-    for manual installation. This is not a certified marine safety device and
+  <p>Firmware for manual installation is available from the
+    <a href="https://github.com/JaCharer/ESP32_NMEA2000_Multiprotocol_Gateway/tree/main/release">release directory</a>.
+    This is not a certified marine safety device and
     must not be used as the primary means of navigation.
   </p>
   <script type="module"

@@ -153,7 +153,7 @@ The gateway is designed for marine environments and must be installed in a prote
 Typical requirements include:
 
 - compatible ESP32-based hardware platform
-- CAN transceiver and proper NMEA 2000 wiring
+- 3.3V CAN transceiver (galvanically isolated strongly recommended) and proper NMEA 2000 wiring (CAN_H to NET-H, CAN_L to NET-L)
 - stable power supply for the control unit
 - local WiFi access or an access point configuration
 - network access for chartplotters, tablets, phones, or PC clients
@@ -161,6 +161,8 @@ Typical requirements include:
 - internet access on the gateway or client device, if the interactive live map or the online weather forecast is required (the dashboard remains fully functional without it, using the offline instrument view and live N2K sensor readings)
 
 For proper operation, the system should be installed in a location that allows reliable WiFi performance and access to the vessel's NMEA 2000 network. Long cable runs, noisy power supplies, and poor grounding may affect system reliability.
+
+*Warning regarding Ground Loops:* Connecting the gateway to the NMEA 2000 network links the vessel's primary ground to the gateway. If the gateway is powered by a non-isolated USB supply, this can create a ground loop, leading to data corruption or hardware damage. Galvanic isolation at the CAN transceiver level is strongly advised.
 
 ---
 
@@ -474,7 +476,7 @@ The CAN Hardware & NMEA 2000 card configures how the gateway presents itself on 
 >
 > **Wiring note:** unlike a UART serial connection, where TX and RX are normally crossed between two devices, a CAN bus transceiver is wired straight through (1:1) — the GPIO entered as **TX PIN** connects to the transceiver's **TX/TXD** pin, and the GPIO entered as **RX PIN** connects to the transceiver's **RX/RXD** pin. Do not cross them.
 >
-> **Termination resistor:** make sure the CAN transceiver does not have a built-in 120 Ω termination resistor, unless the gateway is physically positioned at the very end of the NMEA 2000 backbone. A correctly wired NMEA 2000 network has exactly two terminating resistors, one at each end of the main trunk cable.
+> **Termination resistor and Voltage:** Use a 3.3V logic transceiver. Make sure the CAN transceiver does not have a built-in 120 Ω termination resistor. On standard generic modules, this often requires physically desoldering or cutting the surface-mount resistor (usually marked R120, R2, or R3). A correctly wired NMEA 2000 network has exactly two terminating resistors, one at each end of the main trunk cable.
 >
 > Changes to WiFi settings or CAN pins require a restart of the gateway to take effect.
 
@@ -763,7 +765,7 @@ The gateway provides useful operational insight, but marine navigation remains t
 
 ### License and Legal Notice
 
-This is a community-driven, provided as freeware for personal, non-commercial use on private vessels. It is **not** a certified marine instrument and is **not** intended for critical safety or primary navigation tasks. All software and hardware information is shared "AS IS," without warranties of any kind.
+This is a community-driven, open-source project, provided as freeware for personal, non-commercial use on private vessels. It is **not** a certified marine instrument and is **not** intended for critical safety or primary navigation tasks. All software and hardware information is shared "AS IS," without warranties of any kind.
 
 By downloading, installing, or using this firmware, the operator acknowledges and accepts that:
 

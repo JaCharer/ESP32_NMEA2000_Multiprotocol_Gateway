@@ -8,10 +8,10 @@ Don't worry if you're not a programmer – installing the firmware is very easy 
 
 ## **Part 1: Flashing the Firmware**
 
-For the `esp32-s3-generic` and `esp32dev-generic` profiles, you can use the
+For supported hardware profiles, you can use the
 [browser installer](https://jacharer.github.io/ESP32_NMEA2000_Multiprotocol_Gateway/flash.html)
-instead of the manual steps below. Other hardware profiles still require the
-manual method; choose the exact profile described in [Hardware profiles](Hardware_profiles.md).
+instead of the manual steps below. Select **More boards** for additional
+profiles, and choose the exact profile described in [Hardware profiles](Hardware_profiles.md).
 
 ### **Step 1: Know your board and get the right file**
 

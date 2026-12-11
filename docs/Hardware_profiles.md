@@ -3,6 +3,9 @@ This section helps you choose the right gateway hardware profile for your build.
 
 > **Recommended starting point:** the `esp32-s3-generic` build is the cleanest and most stable profile to begin with. It is the best baseline for first-time setup and validation, and it runs on the same firmware stack as the `esp32-s3-rs485-can` variant. The RS485-CAN board is essentially the same ESP32-S3 platform with an added display and adjusted CAN pins.
 
+> **Important Hardware Note on CAN Transceivers:**
+> Pay close attention to the transceiver requirements of your chosen profile. Generic ESP32 boards operate on 3.3V logic and **require an external 3.3V CAN transceiver** (such as the SN65HVD230). Do NOT use 5V transceivers (like MCP2551 or TJA1050) directly, as they can damage the ESP32 or fail to communicate. Galvanically isolated transceivers are highly recommended to prevent ground loops.
+
 ## **1. ESP32-S3 generic**
 
 ### [esp32-s3-generic](https://www.waveshare.com/wiki/ESP32-S3-RS485-CAN?srsltid=AU7gw4UpSBSYJJDARLye0Bpbc1NREzqWy1Cv9nwe4-2apnAH_INsF1R2)
@@ -13,6 +16,7 @@ The same firmware also runs correctly on the `esp32-s3-rs485-can` board, which a
 
 * **Board:** ESP32-S3-DevKitC-1 (16MB Flash, 8MB PSRAM)  
 * **Display:** **None (Headless)**  
+* **CAN Transceiver:** Built-in (Integrated on the board)
 * **mDNS / SSID:** n2k-gateway-s3.local / N2K\_Gateway\_S3  
 * **Capacity:** Constrained (Max 8 Web GUI clients, 2 SignalK clients, 4 NMEA0183 TCP clients, 4 TCP Actisense Binary stream clients)  
 * **Pin Mapping:**
@@ -31,6 +35,7 @@ A practical S3 build for users who want more headroom, more client capacity, and
 
 * **Board:** ESP32-S3-DevKitC-1 (16MB Flash, 8MB OPI PSRAM)  
 * **Display:** [External 0.91" I2C OLED](https://www.waveshare.com/wiki/0.91inch_OLED_Module?srsltid=AU7gw4Wlur9xmsmnFvwcvC_xG93_MThsybgiMf0S1lfpP9_5JsjG_-U_) (128x32 resolution)   
+* **CAN Transceiver:** Built-in (Integrated on the board)
 * **mDNS / SSID:** n2k-gateway-s3.local / N2K\_Gateway\_S3  
 * **Capacity:** Constrained (Max 8 Web GUI clients, 2 SignalK clients, 4 NMEA0183 TCP clients, 4 TCP Actisense Binary stream clients)  
 * **Pin Mapping:**
@@ -51,6 +56,7 @@ A premium UI-focused variant for users who want a full-color touch panel and the
 
 * **Board:** ESP32-S3 (Specifically tuned for Waveshare ESP32-S3-Touch-LCD-4)  
 * **Display:** 4.0" RGB Touch LCD  
+* **CAN Transceiver:** Built-in (Integrated on the board)
 * **mDNS / SSID:** n2k-s3-lcd.local / N2K\_S3\_lcd  
 * **Capacity:** Constrained (Max 8 Web GUI clients, 2 SignalK clients, 4 NMEA0183 TCP clients, 4 TCP Actisense Binary stream clients)  
 * **Pin Mapping:**
@@ -72,6 +78,7 @@ This profile requires a proper CAN transceiver connected to the ESP32 CAN pins. 
 
 * **Board:** Generic ESP32 Dev Board (No PSRAM)  
 * **Display:** **None (Headless)**  
+* **CAN Transceiver:** Requires External 3.3V Module (Galvanic isolation recommended)
 * **mDNS / SSID:** n2k-gateway-generic.local / N2K\_Gateway\_Generic  
 * **Capacity:** Constrained (Max 2 Web GUI clients, 2 SignalK clients, 2 NMEA0183 TCP clients, 2 TCP Actisense Binary stream clients)  
 * **Pin Mapping:**
@@ -90,6 +97,7 @@ A compact and inexpensive ESP32 build for users who want a small display without
 
 * **Board:** Wemos/Lolin32 OLED (Classic ESP32, No PSRAM)  
 * **Display:** Integrated 0.96" I2C OLED (128x64 resolution \- twice as tall as the S3 OLED)  
+* **CAN Transceiver:** Requires External 3.3V Module (Galvanic isolation recommended)
 * **mDNS / SSID:** n2k-gateway-Wemos.local / N2K\_Gateway\_Wemos  
 * **Capacity:** Constrained (Max 2 Web GUI clients, 2 SignalK clients, 2 NMEA0183 TCP clients, 2 TCP Actisense Binary stream clients)  
 * **Pin Mapping:**
@@ -110,6 +118,7 @@ A color-screen variant for users who prefer a bright TFT display and a classic E
 
 * **Board:** LilyGO TTGO T-Display (Classic ESP32)  
 * **Display:** Integrated 1.14" IPS Color TFT (135x240 resolution, ST7789 driver)  
+* **CAN Transceiver:** Requires External 3.3V Module (Galvanic isolation recommended)
 * **mDNS / SSID:** n2k-gateway-TTGO.local / N2K\_Gateway\_TTGO  
 * **Capacity:** Constrained (Max 2 Web GUI clients, 2 SignalK clients, 2 NMEA0183 TCP clients, 2 TCP Actisense Binary stream clients)  
 * **Pin Mapping:**

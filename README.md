@@ -35,21 +35,13 @@ The firmware includes a built-in web dashboard for monitoring vessel status, rou
 
 ## Quick Start
 
-1. For the ESP32-S3 generic or classic ESP32 generic profile, open the [browser installer](https://jacharer.github.io/ESP32_NMEA2000_Multiprotocol_Gateway/flash.html). For other profiles, download the correct firmware from [release/](release/) and use your preferred ESP32 flashing method.
+1. Open the [browser installer](https://jacharer.github.io/ESP32_NMEA2000_Multiprotocol_Gateway/flash.html), or download the correct firmware from [release/](release/) and use your preferred ESP32 flashing method.
 2. Select the correct hardware profile and flash the board.
 3. Connect to the gateway WiFi access point created by the device.
 4. Open the local web UI at http://192.168.4.1
 5. Configure WiFi, CAN pins, and output services from the web interface.
 
 For detailed installation and wiring instructions, use the documents in [docs/](docs/).
-
-The browser installer is published by GitHub Actions on pushes to `main`.
-Enable **Settings → Pages → Build and deployment → GitHub Actions** in the
-repository settings. The workflow selects the highest `N2K_Gateway_vX.Y.Z`
-directory and generates installer manifests for its available generic factory
-images. It does not substitute images from an older release. If neither
-supported image is present, deployment fails rather than publishing an empty
-installer.
 
 ---
 

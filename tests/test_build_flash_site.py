@@ -18,7 +18,9 @@ class BuildFlashSiteTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         (self.root / "release").mkdir()
         (self.root / "flash.html").write_text(
-            "<p><!-- VERSION --></p><!-- INSTALL_OPTIONS -->", encoding="utf-8"
+            "<p><!-- VERSION --></p><!-- INSTALL_OPTIONS -->"
+            "<details <!-- MORE_BOARDS_VISIBILITY -->><summary>More boards</summary>"
+            "<!-- MORE_BOARD_OPTIONS --></details>", encoding="utf-8"
         )
         self.output = self.root / "site"
 
@@ -58,9 +60,41 @@ class BuildFlashSiteTests(unittest.TestCase):
 
     def test_latest_release_without_supported_firmware_fails(self):
         self.add_release("2.5.2", ["esp32dev-generic"])
-        self.add_release("2.5.3", ["esp32dev-ttgo"])
+        self.add_release("2.5.3", ["unsupported-board"])
         with self.assertRaisesRegex(ValueError, "No supported factory firmware"):
             builder.build_site(self.root, self.output)
+
+    def test_all_profiles_use_matching_firmware_and_more_boards_group(self):
+        profiles = {
+            "esp32-s3-generic": "ESP32-S3",
+            "esp32dev-generic": "ESP32",
+            "esp32-s3-generic-nolcd": "ESP32-S3",
+            "esp32-s3-rs485-can": "ESP32-S3",
+            "esp32-s3-touch-lcd-4-can": "ESP32-S3",
+            "esp32dev-wemos-oled": "ESP32",
+            "esp32dev-ttgo": "ESP32",
+        }
+        self.add_release("2.5.3", profiles)
+        builder.build_site(self.root, self.output)
+        page = (self.output / "flash.html").read_text()
+        primary, more = page.split("<details >", 1)
+        self.assertIn("<summary>More boards</summary>", more)
+        for profile, family in profiles.items():
+            manifest = json.loads((self.output / "manifests" / f"{profile}.json").read_text())
+            self.assertEqual(manifest["builds"][0]["chipFamily"], family)
+            part = manifest["builds"][0]["parts"][0]
+            self.assertEqual(part["offset"], 0)
+            self.assertEqual(
+                (self.output / "manifests" / part["path"]).read_bytes(),
+                f"{profile}-2.5.3".encode(),
+            )
+            group = primary if profile in ("esp32-s3-generic", "esp32dev-generic") else more
+            self.assertIn(f'manifest="manifests/{profile}.json"', group)
+
+    def test_more_boards_hidden_without_additional_profiles(self):
+        self.add_release("2.5.3", ["esp32-s3-generic"])
+        builder.build_site(self.root, self.output)
+        self.assertIn("<details hidden>", (self.output / "flash.html").read_text())
 
     def test_empty_firmware_fails(self):
         self.add_release("2.5.3", ["esp32dev-generic"])
