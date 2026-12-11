@@ -1,0 +1,74 @@
+import importlib.util
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parent.parent
+spec = importlib.util.spec_from_file_location("build_flash_site", ROOT / "scripts/build_flash_site.py")
+builder = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(builder)
+
+
+class BuildFlashSiteTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        (self.root / "release").mkdir()
+        (self.root / "flash.html").write_text(
+            "<p><!-- VERSION --></p><!-- INSTALL_OPTIONS -->", encoding="utf-8"
+        )
+        self.output = self.root / "site"
+
+    def add_release(self, version, profiles):
+        release = self.root / "release" / f"N2K_Gateway_v{version}"
+        release.mkdir()
+        for profile in profiles:
+            (release / f"factory_{profile}_v{version}.bin").write_bytes(
+                f"{profile}-{version}".encode()
+            )
+
+    def test_numeric_latest_and_correct_manifests(self):
+        self.add_release("2.9.0", ["esp32dev-generic"])
+        self.add_release("2.10.0", ["esp32-s3-generic", "esp32dev-generic"])
+        builder.build_site(self.root, self.output)
+
+        page = (self.output / "flash.html").read_text()
+        self.assertIn("v2.10.0", page)
+        for profile, family in (("esp32-s3-generic", "ESP32-S3"), ("esp32dev-generic", "ESP32")):
+            manifest = json.loads((self.output / "manifests" / f"{profile}.json").read_text())
+            self.assertEqual(manifest["version"], "2.10.0")
+            self.assertEqual(manifest["builds"][0]["chipFamily"], family)
+            part = manifest["builds"][0]["parts"][0]
+            self.assertEqual(part["offset"], 0)
+            self.assertEqual(
+                (self.output / "manifests" / part["path"]).read_bytes(),
+                f"{profile}-2.10.0".encode(),
+            )
+            self.assertIn(f'manifest="manifests/{profile}.json"', page)
+
+    def test_missing_profile_does_not_use_older_firmware(self):
+        self.add_release("2.5.2", ["esp32dev-generic"])
+        self.add_release("2.5.3", ["esp32-s3-generic"])
+        builder.build_site(self.root, self.output)
+        self.assertFalse((self.output / "manifests/esp32dev-generic.json").exists())
+        self.assertNotIn("esp32dev-generic", (self.output / "flash.html").read_text())
+
+    def test_latest_release_without_supported_firmware_fails(self):
+        self.add_release("2.5.2", ["esp32dev-generic"])
+        self.add_release("2.5.3", ["esp32dev-ttgo"])
+        with self.assertRaisesRegex(ValueError, "No supported factory firmware"):
+            builder.build_site(self.root, self.output)
+
+    def test_empty_firmware_fails(self):
+        self.add_release("2.5.3", ["esp32dev-generic"])
+        binary = self.root / "release/N2K_Gateway_v2.5.3/factory_esp32dev-generic_v2.5.3.bin"
+        binary.write_bytes(b"")
+        with self.assertRaisesRegex(ValueError, "Empty firmware"):
+            builder.build_site(self.root, self.output)
+
+
+if __name__ == "__main__":
+    unittest.main()

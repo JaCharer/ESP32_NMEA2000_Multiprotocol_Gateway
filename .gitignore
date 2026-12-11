@@ -6,6 +6,10 @@
 !/release/
 !/docs/
 !/images/
+!/flash.html
+!/scripts/
+!/tests/
+!/.github/
 
 # 3. Zezwól też na śledzenie samego pliku .gitignore (dobra praktyka)
 !.gitignore

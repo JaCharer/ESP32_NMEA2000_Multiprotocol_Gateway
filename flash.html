@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NMEA 2000 Gateway - Firmware Installer</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; line-height: 1.5; }
+    .card { border: 1px solid #8888; border-radius: 10px; padding: 16px 20px; margin: 16px 0; }
+    .warning { border-color: #bd7126; }
+    .error { color: #c33; font-weight: bold; }
+    code { background: #8882; padding: 1px 5px; border-radius: 4px; }
+    esp-web-install-button { display: block; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <h1>NMEA 2000 Gateway</h1>
+  <p>Install firmware <!-- VERSION --> directly from your browser.</p>
+
+  <div class="card warning">
+    <strong>Before you start:</strong> use Chrome or Edge on a computer and a USB
+    data cable. Flashing can erase your device configuration. Save your settings
+    before proceeding. Install and test the device away from the boat's network.
+  </div>
+  <div class="card warning">
+    <strong>Choose the exact hardware profile.</strong> The chip family alone
+    does not identify the board or its wiring. A wrong profile can prevent the
+    gateway or its CAN interface from working. Check the
+    <a href="https://github.com/JaCharer/ESP32_NMEA2000_Multiprotocol_Gateway/blob/main/docs/Hardware_profiles.md">hardware profiles</a>
+    before installing.
+  </div>
+
+  <h2>Choose your board</h2>
+  <!-- INSTALL_OPTIONS -->
+
+  <p id="installer-error" class="error" hidden>Could not load the installer.
+    Check your internet connection and reload this page, or use the
+    <a href="https://espressif.github.io/esptool-js/">manual ESP flasher</a>.
+  </p>
+  <h2>Installation</h2>
+  <ol>
+    <li>Connect your board to your computer with a USB data cable.</li>
+    <li>Click Connect for your profile and select its USB serial port.</li>
+    <li>Follow the prompts and keep the cable connected until installation completes.</li>
+    <li>If the gateway does not start, press RESET/EN or reconnect USB.</li>
+  </ol>
+  <p>If no port appears, check the cable and any USB serial driver. If connection
+    fails, hold BOOT while connecting, then release it. For first-time setup and
+    wiring, see the <a href="https://github.com/JaCharer/ESP32_NMEA2000_Multiprotocol_Gateway/blob/main/docs/N2K%20multi%20protocal%20%20gateway%20%20Installation%20Guide.md">installation guide</a>.
+  </p>
+  <p>Other hardware profiles are available from the
+    <a href="https://github.com/JaCharer/ESP32_NMEA2000_Multiprotocol_Gateway/tree/main/release">release directory</a>
+    for manual installation. This is not a certified marine safety device and
+    must not be used as the primary means of navigation.
+  </p>
+  <script type="module"
+    src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"
+    onerror="document.getElementById('installer-error').hidden = false"></script>
+</body>
+</html>

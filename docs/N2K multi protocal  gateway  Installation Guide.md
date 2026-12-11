@@ -8,6 +8,11 @@ Don't worry if you're not a programmer – installing the firmware is very easy 
 
 ## **Part 1: Flashing the Firmware**
 
+For the `esp32-s3-generic` and `esp32dev-generic` profiles, you can use the
+[browser installer](https://jacharer.github.io/ESP32_NMEA2000_Multiprotocol_Gateway/flash.html)
+instead of the manual steps below. Other hardware profiles still require the
+manual method; choose the exact profile described in [Hardware profiles](Hardware_profiles.md).
+
 ### **Step 1: Know your board and get the right file**
 
 There are two different versions of the firmware depending on the hardware you have. Make sure you download the correct .bin file:
@@ -75,8 +80,10 @@ To ensure proper communication with your NMEA 2000 network, you need to define w
 - Use GPIO numbers, not board labels: The gateway needs the actual ESP32 GPIO number. Be careful with boards like Wemos/NodeMCU where a pin labeled D4 on the physical board might actually be GPIO 2. Always check the pinout diagram for your specific board!
 - The GPIO you enter for TX PIN must connect to the TX (or TXD) pin on your CAN transceiver., The GPIO you enter for RX PIN must connect to the RX (or RXD) pin on your CAN transceiver.
 Do not cross them!
+- Connecting to the bus: The CAN_H pin on your transceiver connects to the NET-H (White) wire on the NMEA 2000 backbone, and CAN_L connects to the NET-L (Blue) wire.
 
-*Important Hardware Note:* Make sure your CAN transceiver does **not** have a built-in termination resistor (120 Ohm), unless your gateway is positioned at the very end of the physical NMEA 2000 backbone. The NMEA 2000 network should only have two terminators, one at each end of the main trunk.  
+*Important Hardware Note (Termination Resistor & Voltage):* ESP32 works on 3.3V logic. Ensure you are using a 3.3V CAN module (e.g., SN65HVD230). Additionally, most cheap generic CAN modules come with a 120-Ohm termination resistor pre-installed (often labeled as R120, R2, or R3 on the PCB). You **must physically remove (desolder or cut)** this resistor unless your gateway is positioned at the very end of the physical NMEA 2000 backbone. A proper NMEA 2000 network should only have two terminators, one at each end of the main trunk.  
+*Safety Note:* It is highly recommended to use a galvanically isolated CAN transceiver (or an isolated DC-DC converter for the ESP32) to prevent dangerous ground loops between the vessel's 12V system and the gateway's USB power supply.
 *Note: Changing Wi-Fi settings or CAN pins requires a restart of the gateway to take effect.*
 
 ### **Step 8: Factory Reset**
