@@ -28,6 +28,18 @@ class BuildFlashSiteTests(unittest.TestCase):
                 f"{profile}-{version}".encode()
             )
 
+    def test_root_page_redirects_to_readme(self):
+        self.add_release("2.5.3", ["esp32-s3-generic"])
+        builder.build_site(self.root, self.output)
+        page = (self.output / "index.html").read_text()
+        readme = "https://github.com/JaCharer/ESP32_NMEA2000_Multiprotocol_Gateway#readme"
+        self.assertIn(f'<meta http-equiv="refresh" content="0; url={readme}">', page)
+        self.assertIn(f'<a href="{readme}">', page)
+        self.assertIn(
+            'manifest="manifests/2.5.3/esp32-s3-generic.json"',
+            (self.output / "flash.html").read_text(),
+        )
+
     def test_numeric_latest_and_correct_manifests(self):
         self.add_release("2.9.0", ["esp32dev-generic"])
         self.add_release("2.10.0", ["esp32-s3-generic", "esp32dev-generic"])

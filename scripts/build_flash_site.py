@@ -112,6 +112,15 @@ def build_site(root: Path, output: Path) -> None:
     page = template.replace("<!-- VERSION_OPTIONS -->", "\n      ".join(options))
     page = page.replace("<!-- INSTALL_OPTIONS -->", "\n  ".join(groups))
     (output / "flash.html").write_text(page, encoding="utf-8")
+    readme_url = "https://github.com/JaCharer/ESP32_NMEA2000_Multiprotocol_Gateway#readme"
+    (output / "index.html").write_text(
+        '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">'
+        f'<meta http-equiv="refresh" content="0; url={readme_url}">'
+        '<title>NMEA 2000 Gateway</title></head><body>'
+        f'<p>Continue to the <a href="{readme_url}">project README</a>.</p>'
+        '</body></html>\n',
+        encoding="utf-8",
+    )
 
 
 if __name__ == "__main__":
