@@ -231,6 +231,11 @@ The header bar shown on every page includes a row of status indicators — **GUI
 The main dashboard is the primary working interface. It is designed to give the operator a compact overview of the vessel’s status and the most important navigation parameters in one screen.
 On desktop and tablet displays, the dashboard is divided into two areas: a fixed navigation panel occupying roughly two-thirds of the screen on the left, and a scrollable instrument column occupying roughly one-third on the right. On smaller screens, these areas are arranged vertically.
 
+![Dashboard on a tablet, showing the navigation map and wind instrument](../images/tablet_pc/IMG_0009.png)
+![Navigation panel on a smartphone](../images/smartphone/IMG_2465.png)
+
+*Dashboard examples on tablet and smartphone. Screens and values may vary with firmware version, hardware, and available data.*
+
 ### Navigation Panel
 
 The navigation section displays the most important data related to vessel movement and position, such as:
@@ -256,6 +261,10 @@ Because the map, its fonts, and its tile imagery are loaded from external intern
 
 This panel is one of the cards in the scrollable right-hand instrument column on desktop and tablet displays. The column uses vertical scrolling to move between the Wind, Compass, AIS, Weather, engine, tank, power, and other cards that are available for the current data sources. On smaller screens, the same cards are arranged in the main vertical dashboard flow.
 
+![Wind instrument card on a smartphone](../images/smartphone/IMG_2466.png)
+
+*Wind instrument on a smartphone.*
+
 The Wind card focuses on wind and speed information. It shows values such as:
 
 - apparent wind speed (AWS)
@@ -268,6 +277,10 @@ This information is useful for sailing performance monitoring and tactical situa
 
 ### Compass and Heading View
 
+![Dashboard with compass and kinematics card](../images/tablet_pc/IMG_0010.png)
+
+*Compass and kinematics card on a tablet.*
+
 The compass section gives a graphical representation of heading and course information. It includes:
 
 - heading or course over ground
@@ -278,6 +291,10 @@ The compass section gives a graphical representation of heading and course infor
 This display is intended to provide quick orientation without requiring the user to interpret multiple raw values.
 
 ### AIS Target List
+
+![Dashboard with AIS targets grouped into distance zones](../images/tablet_pc/IMG_0011.png)
+
+*AIS target list with distance zones.*
 
 Below the main instrument cards, the dashboard shows a live table of all currently tracked AIS targets. Targets are automatically grouped into collapsible zones, sorted by distance within each zone:
 
@@ -293,6 +310,10 @@ When a target has a valid position, clicking or tapping its row scrolls the dash
 
 ### Weather and Environment
 
+![Dashboard with current weather and forecast card](../images/tablet_pc/IMG_0012.png)
+
+*Current weather readings and forecast.*
+
 The Meteo card combines live sensor readings from the NMEA 2000 bus with an online weather forecast:
 
 - **Current (N2K)** – live readings taken directly from onboard sensors: Air Temperature, Atmospheric Pressure, and Water Temperature.
@@ -302,11 +323,19 @@ Because the forecast is retrieved from an internet weather service, it requires 
 
 ### Engine Instruments
 
+![Dashboard with engine RPM gauge](../images/tablet_pc/IMG_0013.png)
+
+*Engine instrument card.*
+
 The Engines card displays one analog-style RPM gauge per engine (Port and Starboard), scaled from 0 to 4,500 RPM with color-coded performance zones — green (1,000–2,500 RPM), yellow (2,500–3,500 RPM), and red (3,500–4,500 RPM, redline). Next to each gauge, a details panel shows the exact RPM value, coolant temperature, alternator voltage, and accumulated engine hours.
 
 This card — and each individual engine gauge within it — is hidden automatically until that specific engine is actually running (RPM greater than zero), keeping the dashboard uncluttered when the engines are off.
 
 ### Tanks
+
+![Dashboard with fuel, fresh water, black water and gray water tank levels](../images/tablet_pc/IMG_0014.png)
+
+*Tank level card.*
 
 The Tanks card shows a bar-style level indicator for every configured tank, grouped by fluid type: Fuel, Fresh Water, Gray Water, and Black Water. Each tank shows its current level as a percentage and, where a capacity has been configured, the equivalent volume in liters.
 
@@ -319,6 +348,10 @@ Tank level bars turn red and are visually flagged once they cross a safety thres
 Tank names can be customized on a per-instance basis; if no custom label has been configured, tanks are shown as "Tank 1", "Tank 2", and so on.
 
 ### Power / DC Sources
+
+![Dashboard with battery, solar and alternator readings](../images/tablet_pc/IMG_0015.png)
+
+*Power and DC sources card.*
 
 The Power / DC Sources card shows one entry per detected DC device — batteries, alternators, DC-DC converters, solar controllers, wind generators, or fuel cells, each with a matching icon. Every entry displays live voltage and current (a negative current value indicates the source is discharging), and, when the connected device reports them, additional fields appear automatically:
 
@@ -349,7 +382,16 @@ These cards update in real time and allow the operator to monitor the most impor
 
 The Configuration page is the main control center for the gateway. It is organized into collapsible cards, each covering a specific area of functionality: network connectivity, identity, output protocols, AIS behavior, hardware mapping, CAN bus settings, system limits, and instrument smoothing. Most settings are saved automatically when changed; network and hardware-related settings may require a device restart, which the interface will indicate.
 
+![System Configuration cards on a tablet](../images/tablet_pc/IMG_0016.png)
+![System Configuration cards on a smartphone](../images/smartphone/IMG_2472.png)
+
+*System Configuration on tablet and smartphone. Available cards depend on the firmware build.*
+
 ### WiFi Network
+
+![WiFi Network configuration with the operating mode selector open](../images/tablet_pc/IMG_0018.png)
+
+*WiFi operating mode selection.*
 
 The WiFi Network card controls how the gateway connects to, or creates, a local network. A single **Network Operating Mode** selector switches between the two available modes:
 
@@ -420,6 +462,10 @@ The Services & Routing card enables and configures the two legacy-compatible out
 
 ### AIS Settings
 
+![AIS Settings and advanced refresh rate controls](../images/tablet_pc/IMG_0022.png)
+
+*AIS settings and advanced filters.*
+
 The AIS Settings card enables AIS tracking and tunes the performance of the local AIS target database:
 
 - **Enable AIS receiving and parsing** – activates background parsing and logging of transiting AIS targets.
@@ -451,6 +497,10 @@ In busy waters with many AIS contacts, the gateway cannot update every target ev
 
 ### Hardware Routing and Labels
 
+![Hardware Routing and Labels configuration with a device instance selector open](../images/tablet_pc/IMG_0019.png)
+
+*Selecting a detected device instance for a dashboard slot.*
+
 The Hardware Routing & Labels card lets the operator assign custom display names and specific NMEA 2000 hardware instances to each display slot on the dashboard. The available dropdown options populate dynamically based on the devices and instances actually detected on the CAN bus, covering:
 
 - engines
@@ -463,6 +513,10 @@ The Hardware Routing & Labels card lets the operator assign custom display names
 A **Reset Routing / Labels** button is available to clear all custom mappings and return to automatic assignment.
 
 ### CAN Hardware and NMEA 2000
+
+![CAN hardware configuration with source ID and GPIO fields](../images/tablet_pc/IMG_0021.png)
+
+*CAN hardware and NMEA 2000 settings.*
 
 The CAN Hardware & NMEA 2000 card configures how the gateway presents itself on the physical CAN bus:
 
@@ -482,6 +536,10 @@ The CAN Hardware & NMEA 2000 card configures how the gateway presents itself on 
 
 ### Advanced and System Settings
 
+![Advanced system settings and connection limits](../images/tablet_pc/IMG_0017.png)
+
+*Advanced system settings and client connection limits.*
+
 This card contains general system behavior and connection limits:
 
 - **Log Level (Serial Port)** – the verbosity of diagnostic logs sent to the USB serial console, from `0: Completely Disabled` up to `5: Development Verbose`.
@@ -496,6 +554,10 @@ A **Connection Limits (Requires Restart)** sub-section sets the maximum number o
 Because these values affect memory allocation, changes to Connection Limits require a device restart to take effect.
 
 ### Data Smoothing (Damping)
+
+![Data smoothing sliders for wind, heading and speed](../images/tablet_pc/IMG_0020.png)
+
+*Data smoothing controls.*
 
 The Data Smoothing card controls how quickly the dashboard instruments react to incoming changes. Each parameter uses a slider from `0` (instant response) to `10` (heavily averaged, slow-changing reading, useful in rough seas):
 
@@ -519,6 +581,10 @@ This card is only visible on development firmware builds. When present, it allow
 
 ### Detected Devices
 
+![Network Manager showing detected NMEA 2000 devices and their active streams](../images/tablet_pc/IMG_0024.png)
+
+*Detected devices in Network Manager.*
+
 The Network Manager page shows every physical device currently detected on the NMEA 2000 bus as an individual card. This screen is useful for confirming that the CAN bus is functioning correctly, that expected instruments are visible to the gateway, and for spotting routing conflicts before they affect the dashboard.
 
 Each device card shows:
@@ -534,6 +600,10 @@ Each device card shows:
 A **Refresh Network** button re-queries the bus and rebuilds the device list and patch panel on demand.
 
 ### Virtual Patch Panel and Source Arbitration
+
+![Virtual Patch Panel with a preferred source selector open](../images/tablet_pc/IMG_0025.png)
+
+*Virtual Patch Panel and source selection.*
 
 The Virtual Patch Panel lets the operator control which physical device supplies each *global* NMEA 2000 data stream (for example: position, heading, true or apparent wind, depth, speed through water). Only streams detected as currently active on the bus, or already configured with a preferred source, are listed.
 
@@ -562,6 +632,10 @@ Each output protocol has both a general on/off switch and TCP/UDP/port settings 
 
 ### Signal K Stream
 
+![Signal K quick-access page with data transmission mask](../images/tablet_pc/IMG_0026.png)
+
+*Signal K stream and transmission mask.*
+
 The Signal K stream is one of the main distribution channels in the system. It exposes live vessel data to marine software that understands Signal K, typically through WebSocket connectivity on port 80. This stream is commonly used by chartplotting and monitoring software running on onboard computers or tablets.
 
 The dedicated Signal K page (opened from the **SK** header indicator) provides:
@@ -579,6 +653,10 @@ This applies equally to AtoN marks: they are handled by the same AIS processing 
 
 ### NMEA 0183 Output
 
+![NMEA 0183 quick-access page with output sentence filters](../images/tablet_pc/IMG_0027.png)
+
+*NMEA 0183 stream and sentence filters.*
+
 The NMEA 0183 interface publishes ASCII sentence data over the network. NMEA 0183 output is commonly used with older chartplotters and marine software that still relies on sentence-based communication.
 
 The dedicated NMEA 0183 page (opened from the **0183** header indicator) provides:
@@ -589,6 +667,10 @@ The dedicated NMEA 0183 page (opened from the **0183** header indicator) provide
 This allows the operator to send only the sentences a specific piece of legacy software expects, avoiding compatibility issues with parsers that misbehave on unrecognized sentence types.
 
 ### Actisense Binary Output
+
+![Actisense Binary quick-access page](../images/tablet_pc/IMG_0023.png)
+
+*Actisense Binary stream control.*
 
 Actisense Binary output provides a raw binary feed compatible with software that expects Actisense-like packet formats (for example, OpenCPN in NGT-1 mode, or Coastal Explorer). It transmits full NMEA 2000 frames without converting them to NMEA 0183, and is the recommended format for professional navigation software.
 
@@ -645,6 +727,10 @@ The diagnostics interface provides a live status view of the device and its inte
 
 ### General Diagnostics
 
+![System Diagnostics showing general status and memory information](../images/tablet_pc/IMG_0028.png)
+
+*System diagnostics overview.*
+
 The General Diagnostics card displays the live health of the gateway, refreshed automatically every 2 seconds:
 
 - **System Uptime** – time elapsed since the last boot.
@@ -660,6 +746,10 @@ The General Diagnostics card displays the live health of the gateway, refreshed 
 These values help the operator monitor whether the system is operating normally or whether there are dropouts, bus overloads, or communication issues.
 
 ### Memory and RTOS Diagnostics
+
+![System Diagnostics showing RTOS tasks and execution times](../images/tablet_pc/IMG_0029.png)
+
+*RTOS tasks and execution times.*
 
 The RAM Memory (Heap) card shows three separate memory pools:
 
