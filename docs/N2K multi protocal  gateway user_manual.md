@@ -232,7 +232,7 @@ The main dashboard is the primary working interface. It is designed to give the 
 On desktop and tablet displays, the dashboard is divided into two areas: a fixed navigation panel occupying roughly two-thirds of the screen on the left, and a scrollable instrument column occupying roughly one-third on the right. On smaller screens, these areas are arranged vertically.
 
 ![Dashboard on a tablet, showing the navigation map and wind instrument](../images/tablet_pc/IMG_0009.png)
-![Navigation panel on a smartphone](../images/smartphone/IMG_2465.png)
+<a href="../images/smartphone/IMG_2465.png"><img src="../images/smartphone/IMG_2465.png" alt="Navigation panel on a smartphone" width="220"></a>
 
 *Dashboard examples on tablet and smartphone. Screens and values may vary with firmware version, hardware, and available data.*
 
@@ -261,7 +261,7 @@ Because the map, its fonts, and its tile imagery are loaded from external intern
 
 This panel is one of the cards in the scrollable right-hand instrument column on desktop and tablet displays. The column uses vertical scrolling to move between the Wind, Compass, AIS, Weather, engine, tank, power, and other cards that are available for the current data sources. On smaller screens, the same cards are arranged in the main vertical dashboard flow.
 
-![Wind instrument card on a smartphone](../images/smartphone/IMG_2466.png)
+<a href="../images/smartphone/IMG_2466.png"><img src="../images/smartphone/IMG_2466.png" alt="Wind instrument card on a smartphone" width="220"></a>
 
 *Wind instrument on a smartphone.*
 
@@ -383,7 +383,7 @@ These cards update in real time and allow the operator to monitor the most impor
 The Configuration page is the main control center for the gateway. It is organized into collapsible cards, each covering a specific area of functionality: network connectivity, identity, output protocols, AIS behavior, hardware mapping, CAN bus settings, system limits, and instrument smoothing. Most settings are saved automatically when changed; network and hardware-related settings may require a device restart, which the interface will indicate.
 
 ![System Configuration cards on a tablet](../images/tablet_pc/IMG_0016.png)
-![System Configuration cards on a smartphone](../images/smartphone/IMG_2472.png)
+<a href="../images/smartphone/IMG_2472.png"><img src="../images/smartphone/IMG_2472.png" alt="System Configuration cards on a smartphone" width="220"></a>
 
 *System Configuration on tablet and smartphone. Available cards depend on the firmware build.*
 
