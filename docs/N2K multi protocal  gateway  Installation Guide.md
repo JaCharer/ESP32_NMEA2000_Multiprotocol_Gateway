@@ -8,51 +8,42 @@ Don't worry if you're not a programmer – installing the firmware is very easy 
 
 ## **Part 1: Flashing the Firmware**
 
-For supported hardware profiles, you can use the
-[browser installer](https://jacharer.github.io/ESP32_NMEA2000_Multiprotocol_Gateway/flash.html)
-instead of the manual steps below. Select **More boards** for additional
-profiles, and choose the exact profile described in [Hardware profiles](Hardware_profiles.md).
+Choose **one** of the two methods below. Both use a browser on a computer
+and a USB data cable. Chrome or Edge is recommended.
 
-### **Step 1: Know your board and get the right file**
+**Before flashing:** Choose the exact board profile using
+[Hardware profiles](Hardware_profiles.md). Flashing can erase the device
+configuration, so save your settings before proceeding.
 
-There are two different versions of the firmware depending on the hardware you have. Make sure you download the correct .bin file:
+### **Option A: Browser installer (recommended)**
 
-* **ESP32-S3 (Newer board):** Download the factory\_esp32-s3... .bin file.  
-* **Standard ESP32 / Wemos (Older board):** Download the factory\_esp32dev... .bin file.
+1. Open the [NMEA 2000 Gateway browser installer](https://jacharer.github.io/ESP32_NMEA2000_Multiprotocol_Gateway/flash.html).
+2. Connect the board to your computer using a USB data cable.
+3. Find your exact board profile; select **More boards** for additional profiles.
+4. Click **Connect** for that profile, select the USB serial port, and follow the installation prompts.
+5. Wait for installation to finish without disconnecting the cable.
 
-### **Step 2: Open the Web Flasher**
+The installer selects the firmware automatically. If your profile is not
+available, use the manual method below instead.
 
-Go to the official Espressif Web Flasher page (use a Chromium-based browser like Chrome, Edge, or Opera; Safari and Firefox do not support Web Serial API):
+### **Option B: Espressif Web Flasher (manual)**
 
-https://espressif.github.io/esptool-js/
+1. Download the `factory_*.bin` file for your exact board profile from [release/](../release/).
+   Do not use the files in the `OTA` directory for USB flashing.
+2. Open the [Espressif Web Flasher](https://espressif.github.io/esptool-js/).
+3. Connect the board using a USB data cable. Click **Connect** and select its USB serial port.
+4. Enter `0x0` in **Flash Address**, click **Choose File**, and select the downloaded factory file.
+5. Click **Program** and wait for the progress bar to reach 100% without disconnecting the cable.
 
-### **Step 3: Connect to your computer**
+### **After flashing**
 
-1. Connect your ESP board to your computer using a data-capable USB cable.  
-2. On the website, click the **Connect** button.  
-3. A small browser popup will appear. Select the USB port your board is connected to (it might be called USB JTAG/serial debug unit, CH340, or similar) and click **Connect**.
-
-*Troubleshooting tip: If it fails to connect or gets stuck, press and hold the physical **BOOT** button on your board while clicking "Connect" on the screen.*
-
-### **Step 4: Flash the Firmware**
-
-Once connected, you will see the flashing interface.
-
-1. In the **Flash Address** field, type exactly: 0x0 (Yes, it is 0x0 for BOTH board types\!).  
-2. Click the **Choose File** button and select the .bin file you downloaded in Step 1\.  
-3. Hit the **Program** button.  
-4. Wait for the progress bar to reach 100%. Do not unplug the cable\!
-
-### **Step 5: The Physical Reset**
-
-When the screen says the flashing is complete, the board will not start automatically. You need to do a hard reset to boot the new system:
-
-* Simply press the physical **RST / EN** button on the board.  
-* Alternatively, just unplug the USB cable and plug it back in.
+If the gateway does not start, press **RST / EN** or unplug and reconnect
+the USB cable. If a connection fails or gets stuck, hold the board's **BOOT**
+button while connecting, then release it.
 
 ## **Part 2: Initial Setup & Configuration**
 
-### **Step 6: Connecting to Wi-Fi**
+### **Connecting to Wi-Fi**
 
 After a successful boot, the device will act as an Access Point and broadcast its own Wi-Fi network. The network name (SSID) depends on your hardware:
 
@@ -68,7 +59,7 @@ Once the gateway successfully connects to your existing network, it will stop br
 * For ESP32-S3: http://n2k-gateway-s3.local  
 * For Standard ESP32: http://n2k-gateway-generic.local
 
-### **Step 7: CAN Bus Hardware Configuration**
+### **CAN Bus Hardware Configuration**
 
 To ensure proper communication with your NMEA 2000 network, you need to define which GPIO pins are connected to your CAN transceiver. This can be configured dynamically:
 
@@ -86,14 +77,14 @@ Do not cross them!
 *Safety Note:* It is highly recommended to use a galvanically isolated CAN transceiver (or an isolated DC-DC converter for the ESP32) to prevent dangerous ground loops between the vessel's 12V system and the gateway's USB power supply.
 *Note: Changing Wi-Fi settings or CAN pins requires a restart of the gateway to take effect.*
 
-### **Step 8: Factory Reset**
+### **Factory Reset**
 
 If you ever lose access to the device or configure the wrong Wi-Fi settings, you can easily restore the gateway to its original state.
 
 * Press and hold the physical button connected to **PIN 0 (BOOT button)** for **6 to 8 seconds**.  
 * The device will wipe its configuration, reboot, and broadcast its original Access Point network again.
 
-### **Step 9: Demo Mode (N2K Generator)**
+### **Demo Mode (N2K Generator)**
 
 The gateway features a built-in Demo Mode that allows you to test the interface without being connected to a physical vessel network. You can enable it by navigating to the **Config \> N2K GENERATOR MODE (DEMO)** tab. Once activated, an internal generator will simulate NMEA 2000 network traffic.
 
@@ -106,7 +97,7 @@ Because there are two active GPS sources, the position on your screen might fluc
 
 *Note: The internal generator simulates standard navigation data and can be used to validate routing and prioritization logic; it is not a substitute for a live AIS source on a real vessel network.*
 
-### **Step 10: Supported Protocols & Services**
+### **Supported Protocols & Services**
 
 The gateway utilizes various communication methods to transmit boat data to popular navigation software like OpenCPN, Navionics, or Aqua Map. These options can be toggled and adjusted within the **Config \> SERVICES & PORTS** menu.
 
