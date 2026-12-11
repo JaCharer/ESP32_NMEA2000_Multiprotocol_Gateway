@@ -49,6 +49,7 @@ For detailed installation and wiring instructions, use the documents in [docs/](
 
 The project documentation is located in [docs/](docs/) and includes:
 
+- [Skipper's Quick Start](docs/Skipper%27s_Quick_Start.md) — a practical step-by-step guide to installing and connecting the Waveshare ESP32-S3 RS485-CAN gateway
 - [docs/Hardware_profiles.md](docs/Hardware_profiles.md) — hardware variants, pinouts, and board-specific notes
 - [docs/N2K multi protocal  gateway  Installation Guide.md](docs/N2K%20multi%20protocal%20%20gateway%20%20Installation%20Guide.md) — flashing, WiFi setup, CAN wiring, first boot, and basic installation flow
 - [docs/N2K multi protocal  gateway user_manual.md](docs/N2K%20multi%20protocal%20%20gateway%20user_manual.md) — operational manual describing dashboard, configuration, Signal K, AIS, and output streams
