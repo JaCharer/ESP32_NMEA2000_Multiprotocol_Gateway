@@ -5,17 +5,8 @@
 * **Local OTA Firmware Update:** Added firmware upload and update from **System Configuration -> Firmware Update (OTA)**. The update is streamed over the native HTTP server and includes progress, status, cancel, and restart controls.
 * **A/B Application Partitions:** Added two OTA application slots, rollback metadata, and post-boot validation. A one-time USB migration is required for devices using older partition layouts.
 * **Hardware Profile Validation:** Firmware images now contain a board-specific identifier and OTA rejects an image built for another environment.
-* **Separate Release Artifacts:** Added clean application images under `OTA/firmware_<environment>_v2.5.3.bin`. Factory images remain reserved for USB flashing.
 * **Classic ESP32 OTA Support:** Added OTA-compatible 4 MB layouts for Wemos, TTGO, and ESP32 generic profiles. `esp32dev-generic` has completed physical OTA tests; Wemos and TTGO remain pending physical verification.
 
-### Bug Fixes
-
-* Fixed OTA upload timeouts by extending HTTP receive/send limits.
-* Reduced flash write blocks and added cooperative scheduling to lower watchdog pressure during OTA.
-* Fixed repeated OTA status requests triggering flash/IPC access by caching the current image state.
-* Added protection against concurrent uploads and uploads while a reboot is pending.
-* Restored consistent `max_open_sockets=29` configuration for ESP32 and ESP32-S3 while preserving separate client-count limits.
-* Fixed factory and wrong-board images being accepted far enough to require rollback; they are now rejected before OTA writes begin.
 
 
 # Changelog v2.5.2
