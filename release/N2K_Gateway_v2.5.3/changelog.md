@@ -6,7 +6,7 @@
 * **A/B Application Partitions:** Added two OTA application slots, rollback metadata, and post-boot validation. A one-time USB migration is required for devices using older partition layouts.
 * **Hardware Profile Validation:** Firmware images now contain a board-specific identifier and OTA rejects an image built for another environment.
 * **Classic ESP32 OTA Support:** Added OTA-compatible 4 MB layouts for Wemos, TTGO, and ESP32 generic profiles. `esp32dev-generic` has completed physical OTA tests; Wemos and TTGO remain pending physical verification.
-* **Configuration Backup & Restore:** Added controls under **System Configuration -> Configuration Backup & Recovery** to download and restore configuration. Standard backups omit passwords and tokens and preserve the device's current secrets during restore. Full backups containing secrets are available only as AES-256-GCM encrypted files protected by PBKDF2-SHA256 and a user password. Restoring a backup replaces the current settings and restarts the gateway.
+* **Configuration Backup & Restore:** Added controls under **System Configuration -> Configuration Backup & Recovery** to download and restore complete configuration. Backups are always AES-256-GCM encrypted, protected by PBKDF2-SHA256 and a user password. Backup files include `boardId`; importing a file from another hardware profile requires explicit confirmation. Restore replaces the current settings and restarts the gateway.
 * **Factory Reset in Web GUI:** Added a factory reset button under **Configuration Backup & Recovery**. After confirmation, it clears the stored gateway configuration and restarts with default settings.
 
 
